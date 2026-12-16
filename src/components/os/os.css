@@ -582,6 +582,7 @@ body.is-booting .os-stage {
 
 /* ---------- stage ---------- */
 
+.os-sky,
 .os-stage {
 	position: absolute;
 	top: calc(var(--topbar) + 22px);
@@ -589,7 +590,9 @@ body.is-booting .os-stage {
 	bottom: 0;
 	left: var(--sidebar);
 	overflow: hidden;
-	background: var(--paper) url('../../assets/happy-map.svg') center / 100% 100% no-repeat;
+}
+
+.os-stage {
 	cursor: grab;
 	touch-action: none;
 }
@@ -1834,12 +1837,6 @@ body.is-booting .os-stage {
 	}
 }
 
-@media (max-aspect-ratio: 11/10) {
-	.os-stage { background-size: 155% 100%; }
-}
-@media (max-aspect-ratio: 2/3) {
-	.os-stage { background-size: 202% 100%; }
-}
 @media (max-width: 900px) {
 	.os[data-view="works"] { --sidebar: 0px; }
 	.os[data-view="works"] :is(.os-sidebar, .os-zoom, .os-toggle, .os-hint) { display: none; }
