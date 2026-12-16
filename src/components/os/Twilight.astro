@@ -16,7 +16,23 @@ import { withBase } from '../../lib/base';
 			linear-gradient(156deg, #153e99 0%, #2063bd 42%, #287fd6 79%);
 	}
 
+	.os-sky::before {
+		--dot-spacing: clamp(5.5px, .916667vw, 11px);
+		position: absolute;
+		inset: 0;
+		content: '';
+		background-image: radial-gradient(
+			circle,
+			#c4dfff 0 clamp(.44px, .061vw, .73px),
+			transparent clamp(.77px, .091vw, 1.09px)
+		);
+		background-size: var(--dot-spacing) var(--dot-spacing);
+		opacity: .23;
+		mask-image: radial-gradient(ellipse 40% 55% at 99% 82%, transparent 6%, #000 89%);
+	}
+
 	canvas {
+		position: relative;
 		display: block;
 		width: 100%;
 		height: 100%;
