@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+ <defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+   <circle cx="8" cy="8" r="1" fill="#496489" opacity=".17"/>
+  </pattern>
+  <radialGradient id="sky">
+   <stop stop-color="#badcff" stop-opacity=".86"/><stop offset="1" stop-color="#deefff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="light">
+   <stop stop-color="#ffe276" stop-opacity=".63"/><stop offset="1" stop-color="#fff3b6" stop-opacity="0"/>
+  </radialGradient>
+  <path id="hill" d="M-640-30C-625-238-425-194-297-304S-87-498 63-420C237-330 230-234 407-184S682-40 569 114C463 257 332 150 209 260S-80 453-214 336C-340 225-611 302-640-30Z" vector-effect="non-scaling-stroke"/>
+  <g id="ridges" fill="none" stroke="currentColor" stroke-width=".92">
+   <use xlink:href="#hill" transform="scale(.085)"/>
+   <use xlink:href="#hill" transform="rotate(1) scale(.125)"/>
+   <use xlink:href="#hill" transform="rotate(2) scale(.165)"/>
+   <use xlink:href="#hill" transform="rotate(3) scale(.205)"/>
+   <use xlink:href="#hill" transform="rotate(4) scale(.245)" stroke-width="1.65"/>
+   <use xlink:href="#hill" transform="rotate(5) scale(.285)"/>
+   <use xlink:href="#hill" transform="rotate(6) scale(.325)"/>
+   <use xlink:href="#hill" transform="rotate(7) scale(.365)"/>
+   <use xlink:href="#hill" transform="rotate(8) scale(.405)"/>
+   <use xlink:href="#hill" transform="rotate(9) scale(.445)" stroke-width="1.6"/>
+   <g opacity=".8">
+    <use xlink:href="#hill" transform="rotate(10) scale(.485)"/>
+    <use xlink:href="#hill" transform="rotate(11) scale(.525)"/>
+    <use xlink:href="#hill" transform="rotate(12) scale(.565)"/>
+    <use xlink:href="#hill" transform="rotate(13) scale(.605)"/>
+    <use xlink:href="#hill" transform="rotate(14) scale(.645)" stroke-width="1.65"/>
+    <use xlink:href="#hill" transform="rotate(15) scale(.685)"/>
+    <use xlink:href="#hill" transform="rotate(16) scale(.725)"/>
+   </g>
+   <g opacity=".48">
+    <use xlink:href="#hill" transform="rotate(17) scale(.765)"/>
+    <use xlink:href="#hill" transform="rotate(18) scale(.805)"/>
+    <use xlink:href="#hill" transform="rotate(19) scale(.845)" stroke-width="1.6"/>
+    <use xlink:href="#hill" transform="rotate(20) scale(.885)"/>
+    <use xlink:href="#hill" transform="rotate(21) scale(.925)"/>
+    <use xlink:href="#hill" transform="rotate(22) scale(.965)"/>
+    <use xlink:href="#hill" transform="rotate(23) scale(1.005)"/>
+   </g>
+  </g>
+  <path id="twinkle" d="M0-15Q2-2 13 0Q2 2 0 15Q-2 2-13 0Q-2-2 0-15Z" fill="currentColor"/>
+ </defs>
+ <rect width="1600" height="1000" fill="#fffdf6"/>
+ <ellipse cx="130" cy="80" rx="770" ry="620" fill="url(#sky)"/>
+ <ellipse cx="1470" cy="820" rx="770" ry="580" fill="url(#sky)"/>
+ <ellipse cx="190" cy="990" rx="750" ry="575" fill="url(#light)"/>
+ <ellipse cx="1430" cy="70" rx="650" ry="540" fill="url(#light)"/>
+ <rect width="1600" height="1000" fill="url(#grid)"/>
+ <g color="#427cc6" opacity=".38">
+  <use xlink:href="#ridges" transform="translate(65 140) rotate(-42) scale(1.04)"/>
+  <use xlink:href="#ridges" transform="translate(1595 750) rotate(-32) scale(1.24)"/>
+ </g>
+ <g color="#e7aa09" opacity=".52">
+  <use xlink:href="#ridges" transform="translate(1445 -30) rotate(151) scale(1.12)"/>
+  <use xlink:href="#ridges" transform="translate(155 990) rotate(-35) scale(1.3)"/>
+ </g>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-18 639C107 675 178 503 94 506C38 508 87 655 243 588S530 426 707 480" stroke="#5489c7" stroke-width="2.1" stroke-dasharray="6 9" opacity=".7"/>
+  <path d="M846 363C1032 308 1084 581 1285 474S1596 316 1516 278C1430 237 1438 413 1639 373" stroke="#efba20" stroke-width="2.6" stroke-dasharray="7 9" opacity=".88"/>
+  <path d="M-40 322Q31 342 50 251T112 133C287 7 340 162 455-22" stroke="#f6c823" stroke-width="4.5" opacity=".86"/>
+  <path d="M968 1018C1084 896 1181 968 1323 881S1445 734 1538 689Q1580 662 1641 684" stroke="#f9c325" stroke-width="5"/>
+  <path d="M-20 926C123 949 209 750 322 818T591 948Q646 938 687 906" stroke="#598ccd" stroke-width="2.6"/>
+  <path d="M870-15C981 96 1111 8 1241 85S1484 158 1547 81" stroke="#397dc7" stroke-width="2" stroke-dasharray="6 8"/>
+  <g transform="translate(1552 78) rotate(-12) scale(.82)" stroke="#275990" stroke-width="2.4">
+   <path d="M-22-9 42-26 9 22 2 1Z" fill="#fffef3"/>
+   <path d="M2 1 42-26-6 11-9 3Z" fill="#ffe066"/>
+   <path d="M-6 11 4 6"/>
+  </g>
+ </g>
+ <g color="#3b78bf">
+  <use xlink:href="#twinkle" x="69" y="137"/><use xlink:href="#twinkle" transform="translate(89 118) scale(.5)"/>
+  <use xlink:href="#twinkle" x="479" y="911"/><use xlink:href="#twinkle" x="1064" y="510"/>
+  <use xlink:href="#twinkle" transform="translate(1382 82) scale(.65)"/>
+ </g>
+ <g color="#efb819">
+  <use xlink:href="#twinkle" x="58" y="693"/><use xlink:href="#twinkle" x="413" y="146"/>
+  <use xlink:href="#twinkle" x="1542" y="559"/><use xlink:href="#twinkle" transform="translate(1564 538) scale(.55)"/>
+  <use xlink:href="#twinkle" transform="translate(510 884) scale(.7)"/>
+ </g>
+</svg>

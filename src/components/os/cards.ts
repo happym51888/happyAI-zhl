@@ -21,6 +21,7 @@ export type Card = {
 	cover?: string;
 	image?: string;
 	previewHref?: string;
+	previewLabel?: string;
 	imageAlt?: string;
 	role?: string;
 	status?: string;
@@ -129,14 +130,33 @@ export const homeScene: Scene = {
 export const worksScene: Scene = {
 	id: 'works',
 	width: 1440,
-	height: 850,
+	height: 900,
 	cards: [
+		{
+			id: 'works-deep',
+			label: '深度知识库',
+			kind: 'project',
+			x: 32,
+			y: 24,
+			w: 390,
+			tone: 'green',
+			number: 'NOW  /  产品方向',
+			status: '迭代中',
+			heading: '深度知识库',
+			body: '把散落在方案、PPT 和视频里的经验整理成可检索的主题。同事带着问题来，能找到做法，也能回看原件。',
+			image: '/images/works/deep-kb.svg',
+			imageAlt: '放大镜从一叠项目资料里找到标记过的原文',
+			previewHref: '/projects/deep-kb/',
+			previewLabel: '深度知识库案例',
+			cta: '试试看，怎样查回原文',
+			href: '/projects/deep-kb/',
+		},
 		{
 			id: 'works-persona',
 			label: 'Persona OS · 同事作品',
 			kind: 'project',
 			x: 466,
-			y: 22,
+			y: 42,
 			w: 508,
 			tone: 'blue',
 			number: 'DEMO  /  同事作品分享',
@@ -146,6 +166,7 @@ export const worksScene: Scene = {
 			image: '/images/persona-brainstorm.webp',
 			imageAlt: '48 条想法汇成三种剪辑方向的星空图',
 			previewHref: '/persona-os/#3',
+			previewLabel: '头脑风暴',
 			cta: '体验五个场景',
 			href: '/persona-os/',
 		},
@@ -156,7 +177,7 @@ export const worksScene: Scene = {
 			number: '01  /  代表作',
 			status: '约 60 人在用',
 			x: 32,
-			y: 68,
+			y: 449,
 			w: 390,
 			tone: 'pink',
 			heading: 'RegisterKB · 团队 AI 工作助手',
@@ -175,7 +196,7 @@ export const worksScene: Scene = {
 			number: '02  /  智能体协作',
 			status: '约 100 人在用',
 			x: 1018,
-			y: 45,
+			y: 20,
 			w: 390,
 			tone: 'violet',
 			heading: 'AI 辅助研发全流程',
@@ -192,7 +213,7 @@ export const worksScene: Scene = {
 			number: '03  /  自动化部署',
 			status: '15 天 → 2 小时',
 			x: 466,
-			y: 558,
+			y: 587,
 			w: 508,
 			tone: 'yellow',
 			heading: '一键安装升级 + GitOps',
@@ -209,7 +230,7 @@ export const worksScene: Scene = {
 			number: '04  /  学习笔记',
 			status: '持续更新',
 			x: 1018,
-			y: 433,
+			y: 348,
 			w: 390,
 			tone: 'green',
 			heading: 'HappyAI 知识库 · 公众号',
@@ -225,8 +246,8 @@ export const worksScene: Scene = {
 			id: 'works-earlier',
 			label: '更早的核心网项目',
 			kind: 'list',
-			x: 32,
-			y: 585,
+			x: 1018,
+			y: 706,
 			w: 390,
 			tone: 'blue',
 			eyebrow: 'EARLIER',
@@ -239,7 +260,8 @@ export const worksScene: Scene = {
 		},
 	],
 	links: [
-		['works-01', 'works-persona'],
+		['works-deep', 'works-persona'],
+		['works-01', 'works-03'],
 		['works-persona', 'works-02'],
 		['works-persona', 'works-03'],
 		['works-03', 'works-04'],
@@ -365,6 +387,10 @@ const heightByKind: Record<Card['kind'], number> = {
 };
 
 export function estimateHeight(card: Card): number {
+	if (card.id === 'works-deep') return 391;
+	if (card.id === 'works-02') return 290;
+	if (card.id === 'works-04') return 304;
+	if (card.id === 'works-earlier') return 192;
 	if (card.id === 'works-persona') return 499;
 	if (card.id === 'works-03') return 253;
 	if (card.kind === 'project') return 300 + (card.image ? 30 : 0) + (card.tags ? 36 : 0) + (card.role ? 24 : 0) + (card.href ? 30 : 0);

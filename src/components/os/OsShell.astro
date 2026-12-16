@@ -4,7 +4,6 @@ import { withBase } from '../../lib/base';
 import AiPartner from './AiPartner.astro';
 import BootTerminal from './BootTerminal.astro';
 import CanvasCard from './CanvasCard.astro';
-import Terrain from './Terrain.astro';
 import { estimateHeight, scenes, sceneTabs, type Scene } from './cards';
 
 function connectors(scene: Scene) {
@@ -103,7 +102,6 @@ function connectors(scene: Scene) {
 	</aside>
 
 	<main class="os-stage" id="osStage">
-		<Terrain />
 		<div class="os-canvas" id="osCanvas">
 			{
 				scenes.map((scene) => (

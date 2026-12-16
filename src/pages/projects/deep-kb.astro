@@ -1,0 +1,121 @@
+---
+import '../../components/case/case.css';
+import { withBase } from '../../lib/base';
+const examples = [
+	{
+		question: '签到处总排队，怎么分流？',
+		answer: '把预约核验和现场报名分开，让提前预约的人直接出示预约码。入口前就要写明两条队伍的区别。',
+		page: '03', title: '入口与签到',
+		quote: '首日，现场填表的人挡住了扫码口。第二天把报名桌移到侧面，主通道只核验预约码，在转角放了一块分流牌。',
+	},
+	{
+		question: '海风太大，摊位牌怎么放？',
+		answer: '把立牌改成固定在桌前的横牌。保留摊位号，书摊介绍放到手册里。',
+		page: '07', title: '现场物料',
+		quote: '午后连续有桌牌被风吹倒。志愿者用夹子把纸牌固定在桌沿，正面只留编号和店名，详情引导读者看手册。',
+	},
+	{
+		question: '成片为什么没用现场采访？',
+		answer: '海浪和风声盖住了人声。下次先试听，声音不清楚时，可以另找安静的地点录音。',
+		page: '12', title: '拍摄与剪辑',
+		quote: '海边采访底噪过大，只保留了翻书和交换旧书的画面。收摊后到室内补录了摊主的讲述，配在这组画面上。',
+	},
+];
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>深度知识库 · Happy OS</title>
+	<meta name="description" content="用一份虚构的书市复盘，体验怎样从问题找到可复用的经验，再回到原文核对。" />
+	<link rel="icon" href={withBase('/favicon.svg')} />
+</head>
+<body class="case-page">
+	<header><a href={withBase('/#works')}>← 返回作品集</a><a href={withBase('/#home')}>Happy OS</a></header>
+	<main>
+		<section class="intro">
+			<div>
+				<small>产品方向　/　持续迭代中</small>
+				<h1>深度知识库</h1>
+				<p>同事记得上次活动遇到过同一个问题，却想不起答案藏在哪份方案的哪一页。我负责这个项目的产品方向，希望大家能直接提问，找到前人试过的做法，再回到原件核对。</p>
+			</div>
+			<img src={withBase('/images/works/deep-kb.svg')} width="440" height="202" alt="用放大镜查看资料中标记的段落" />
+		</section>
+		<section class="example">
+			<small>互动示例　/　虚构资料 · 预设问答</small>
+			<h2>一份书市复盘，三种问题</h2>
+			<div class="grid">
+				<div class="questions">
+					{examples.map(({question},i) => (
+						<button type="button" aria-pressed={i===0 ? 'true' : 'false'} aria-controls="result"><span>0{i+1}</span>{question}</button>
+					))}
+				</div>
+				<div id="result" aria-live="polite">
+					{examples.map(({answer,page,title,quote},i) => (
+						<article hidden={i !== 0}>
+							<h3>下次可以怎么做</h3>
+							<p>{answer}</p>
+							<blockquote>
+								<b>《海边书市复盘》　P.{page} · {title}</b>
+								<p>{quote}</p>
+							</blockquote>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+		<section class="journey">
+			<h2>一份资料，怎样变成团队经验？</h2>
+			<ol>
+				<li><h3>01　整理原件</h3>员工导入方案、图片或视频，核对提取出的内容和出处，确认后存进个人库。</li>
+				<li><h3>02　决定分享范围</h3>一份原件可以包含多个主题。员工选择提交，审核人对照原件和主题，一次审阅。</li>
+				<li><h3>03　检索与核对</h3>同事在权限范围内查找经验。能确认页码或时间段时，就标出对应位置，方便回看上下文。</li>
+			</ol>
+		</section>
+	</main>
+	<script>
+		const choices = document.querySelectorAll('.questions button');
+		const answers = document.querySelectorAll('#result article');
+		choices.forEach((button, index) => button.addEventListener('click', () => {
+			choices.forEach((el,i) => el.setAttribute('aria-pressed',String(i===index)));
+			answers.forEach((el,i) => el.toggleAttribute('hidden',i!==index));
+		}));
+	</script>
+</body>
+</html>
+<style>
+	header, main { width:min(1080px, 91%); margin:auto; }
+	header { display:flex; justify-content:space-between; padding:20px 0; border-bottom:1px solid #25343e26; font-weight:650; }
+	header a { text-decoration:none; }
+	header a:hover { text-decoration:underline; }
+	main { color:#193447; padding-bottom:58px; }
+	.intro,.grid { display:grid; align-items:center; grid-template-columns:1.2fr 1fr; gap:5%; }
+	.intro { padding:44px 0; }
+	.intro img { width:100%; border-radius:22px; transform:rotate(2deg); box-shadow:0 9px 0 #142e4414; }
+	small { color:#17695f; font-weight:650; letter-spacing:.06em; }
+	p,h1,h2,h3 { margin:0; }
+	h1 { font-size:clamp(36px,5vw,62px); letter-spacing:-.045em; margin:4px 0 10px; line-height:1.24; }
+	h2 { font-size:clamp(22px,3vw,30px); margin:4px 0 20px; line-height:1.45; }
+	h3 { font-size:17px; margin-bottom:6px; }
+	.example { background:#fffefb; padding:clamp(18px,3vw,38px); border:1px solid #d9dfd7; border-radius:24px; box-shadow:var(--shadow); }
+	.grid { grid-template-columns: 36% 1fr; align-items:start; gap:4%; }
+	.questions { display:grid; gap:10px; }
+	button { display:flex; gap:12px; align-items:center; text-align:left; background:#f3f5f1; border:1px solid transparent; border-radius:12px; font:inherit; color:inherit; cursor:pointer; padding:14px; }
+	button span { font:12px var(--mono-font); }
+	button:hover { border-color:#14695f; }
+	button[aria-pressed=true] { background:#12685f; color:white; font-weight:600; }
+	blockquote { background:#eaf7f0; padding:16px 18px; margin:16px 0 0; border-left:3px solid #37a592; border-radius:0 14px 14px 0; font-size:15px; }
+	blockquote b { font-size:13px; color:#116458; }
+	blockquote p { margin-top:6px; }
+	.journey { margin-top:42px; }
+	ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+	li { border-top:2px solid #569e98; padding:15px 0; }
+	@media(max-width:760px) {
+		.intro,.grid,ol { grid-template-columns:1fr; gap:20px; }
+		.intro { padding:25px 0; }
+		.intro img { transform:none; max-width:440px; }
+		button { padding:11px; font-size:14px; }
+		ol { gap:6px; }
+	}
+</style>
