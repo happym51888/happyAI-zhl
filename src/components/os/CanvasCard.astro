@@ -184,7 +184,12 @@ const portrait = withBase('/images/happy-character.webp');
 	{
 		card.kind === 'project' && (
 			<div class="project-card">
-				{card.image ? (
+				{card.previewHref ? (
+					<a class="project-cover has-image preview-link" href={withBase(card.previewHref)} aria-label="打开 Persona OS 头脑风暴">
+						<img src={withBase(card.image!)} alt={card.imageAlt} draggable="false" />
+						<span>进入头脑风暴 ↗</span>
+					</a>
+				) : card.image ? (
 					<div class="project-cover has-image">
 						<img src={withBase(card.image)} alt={card.imageAlt ?? ''} loading="lazy" draggable="false" />
 					</div>

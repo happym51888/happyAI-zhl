@@ -4,6 +4,7 @@ import { withBase } from '../../lib/base';
 import AiPartner from './AiPartner.astro';
 import BootTerminal from './BootTerminal.astro';
 import CanvasCard from './CanvasCard.astro';
+import Terrain from './Terrain.astro';
 import { estimateHeight, scenes, sceneTabs, type Scene } from './cards';
 
 function connectors(scene: Scene) {
@@ -102,6 +103,7 @@ function connectors(scene: Scene) {
 	</aside>
 
 	<main class="os-stage" id="osStage">
+		<Terrain />
 		<div class="os-canvas" id="osCanvas">
 			{
 				scenes.map((scene) => (
@@ -231,20 +233,26 @@ function connectors(scene: Scene) {
 	function fit() {
 		if (!stage) return;
 		const { width, height } = sceneSize();
-		const padding = 90;
+		const gallery = state.view === 'works';
+		const padding = gallery ? 30 : 90;
+		const usableHeight = stage.clientHeight - (gallery ? 90 : 0);
 		state.scale = clamp(
-			Math.min((stage.clientWidth - padding) / width, (stage.clientHeight - padding) / height),
+			Math.min((stage.clientWidth - padding) / width, (usableHeight - padding) / height),
 			0.16,
 			1,
 		);
 		state.x = (stage.clientWidth - width * state.scale) / 2;
-		state.y = (stage.clientHeight - height * state.scale) / 2;
+		state.y = (usableHeight - height * state.scale) / 2;
 		render();
 	}
 
 	function focusCard(id, zoom) {
 		const node = document.getElementById(id);
 		if (!node || !stage) return;
+		if (stacked()) {
+			node.scrollIntoView({ block: 'center' });
+			return;
+		}
 		state.scale = clamp(zoom ?? Math.max(state.scale, 0.85), 0.2, 1.6);
 		state.x = stage.clientWidth / 2 - (node.offsetLeft + node.offsetWidth / 2) * state.scale;
 		state.y = stage.clientHeight / 2 - (node.offsetTop + node.offsetHeight / 2) * state.scale;
@@ -256,6 +264,7 @@ function connectors(scene: Scene) {
 
 	function showView(view, { restore = true, updateHash = true } = {}) {
 		if (!views.includes(view)) return;
+		if (stage && state.view !== view) stage.scrollTop = 0;
 		state.view = view;
 		if (app) app.dataset.view = view;
 
@@ -359,6 +368,9 @@ function connectors(scene: Scene) {
 	});
 
 	/* pan and zoom */
+	function stacked() {
+		return state.view === 'works' && window.matchMedia('(max-width: 900px)').matches;
+	}
 	if (stage) {
 		let dragging = false;
 		let moved = false;
@@ -368,7 +380,7 @@ function connectors(scene: Scene) {
 		let originY = 0;
 
 		stage.addEventListener('pointerdown', (event) => {
-			if (event.target.closest('a, button, input, textarea')) return;
+			if (stacked() || event.target.closest('a, button, input, textarea')) return;
 			dragging = true;
 			moved = false;
 			startX = event.clientX;
@@ -405,6 +417,7 @@ function connectors(scene: Scene) {
 		stage.addEventListener(
 			'wheel',
 			(event) => {
+				if (stacked()) return;
 				event.preventDefault();
 				if (event.shiftKey) {
 					state.x -= event.deltaY;
@@ -576,6 +589,7 @@ function connectors(scene: Scene) {
 	});
 
 	window.addEventListener('resize', () => {
+		delete saved.works;
 		if (!saved[state.view]) fit();
 		else render();
 	});
