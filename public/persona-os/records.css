@@ -1,0 +1,341 @@
+#recordBook {
+  --surface: #0b1425;
+  --sheet: #101e33;
+  --edge: #283951;
+  --accent: #87edda;
+  --hint: #a4b9d3;
+  --fg: #f1f6ff;
+  --wash: #15313e;
+  --lilac: #c3b6ff;
+  color-scheme: dark;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 0;
+  width: min(1150px, 95vw);
+  height: min(860px, 93dvh);
+  max-height: 96dvh;
+  max-width: 98vw;
+  border-radius: 24px;
+  box-shadow: 0 30px 130px #02071366;
+  font:
+    15px/1.6 -apple-system,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  overflow: hidden;
+}
+[data-theme='light'] #recordBook {
+  --surface: #f5f8fc;
+  --sheet: #fff;
+  --edge: #dae5ee;
+  --accent: #046c64;
+  --hint: #526b84;
+  --fg: #132b45;
+  --wash: #e1f4f1;
+  --lilac: #6947a0;
+  color-scheme: light;
+}
+#recordBook[open] {
+  display: flex;
+  flex-direction: column;
+}
+#recordBook::backdrop {
+  background: #02081999;
+  backdrop-filter: blur(9px);
+}
+#recordBook :is(input, button, select) {
+  font: inherit;
+  color: inherit;
+  border-radius: 10px;
+  min-width: 0;
+  white-space: normal;
+}
+#recordBook :is(input, select) {
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  height: 40px;
+  padding: 0 12px;
+  max-width: 100%;
+}
+#recordBook button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+}
+#recordBook :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+#recordBook button:hover {
+  background: var(--wash);
+  filter: none;
+}
+#recordBook :is(h2, h3, p) {
+  margin: 0;
+  color: var(--fg);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#recordBook h2 {
+  font-weight: 600;
+  font-size: 22px;
+  white-space: nowrap;
+}
+#recordBook h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 23px 0 8px;
+}
+#recordBook small,
+#recordBook .rbMuted {
+  color: var(--hint);
+  font-size: 13px;
+  line-height: 1.55;
+}
+#recordBook .rbTop {
+  padding: 17px 25px 18px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--edge);
+}
+#recordBook .rbLine,
+#recordBook .rbAuthor,
+#recordBook .rbFilters {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+#recordBook .rbLine > :last-child,
+#recordBook .rbAuthor button {
+  margin-left: auto;
+}
+#recordBook .rbClose {
+  font: 26px/1 sans-serif;
+  width: 36px;
+  height: 36px;
+  color: var(--hint);
+  flex-shrink: 0;
+}
+#recordBook .rbFilters {
+  margin-top: 14px;
+}
+#recordBook .rbFilters input {
+  flex: 1;
+}
+#recordBook .rbFilters button {
+  flex-shrink: 0;
+  padding: 6px;
+}
+#recordBook .rbBody {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+#recordBook .rbRail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--edge);
+}
+#recordBook .rbFeed,
+#recordBook .rbDetail {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+#recordBook .rbDetail {
+  background: var(--sheet);
+  padding: 21px 30px;
+  outline: none;
+}
+#recordBook .rbCount,
+#recordBook .rbGroup,
+#recordBook .rbEmpty {
+  padding: 15px 24px;
+  color: var(--hint);
+  font-size: 14px;
+}
+#recordBook .rbCount {
+  border-bottom: 1px solid var(--edge);
+}
+#recordBook .rbGroup {
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  padding: 15px 22px 5px;
+  color: var(--accent);
+}
+#recordBook .rbFeed button {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  padding: 15px 22px;
+  border-radius: 0;
+  color: var(--fg);
+  border-left: 3px solid transparent;
+}
+#recordBook .rbFeed button > div {
+  flex: 1;
+  min-width: 0;
+}
+#recordBook .rbFeed button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+#recordBook .rbFace {
+  flex: none;
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: url(people.png) var(--pos) / 304% 304%;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+#recordBook .rbFeed p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 4px 0;
+  color: var(--fg);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#recordBook .rbTrace {
+  font-size: 12px;
+  color: var(--lilac);
+}
+#recordBook .rbAuthor {
+  margin: 20px 0 16px;
+  overflow-wrap: anywhere;
+}
+#recordBook .rbAuthor button {
+  flex-shrink: 0;
+}
+#recordBook .rbAuthor b {
+  font-size: 18px;
+}
+#recordBook .rbAuthor .rbFace {
+  width: 49px;
+  height: 49px;
+}
+#recordBook .rbQuote {
+  padding: 16px 20px;
+  background: var(--wash);
+  border-radius: 3px 16px 16px;
+  overflow-wrap: anywhere;
+}
+#recordBook .rbQuote p {
+  font-size: 18px;
+  margin-top: 6px;
+  line-height: 1.7;
+}
+#recordBook .rbRule {
+  margin-top: 14px;
+  padding-left: 15px;
+  border-left: 2px solid var(--lilac);
+}
+#recordBook .rbRule small {
+  color: var(--lilac);
+}
+#recordBook .rbRule p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+#recordBook .rbTool {
+  display: flex;
+  gap: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+#recordBook .rbTool span {
+  flex: none;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  text-align: center;
+  color: var(--accent);
+  font-size: 14px;
+}
+#recordBook .rbTool b {
+  font-size: 14px;
+  color: var(--accent);
+}
+#recordBook .rbNear {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  justify-content: start;
+  text-align: left;
+  padding: 9px;
+  width: 100%;
+  color: var(--fg);
+}
+#recordBook .rbNear small {
+  flex-shrink: 0;
+}
+#recordBook .rbNear span {
+  overflow-wrap: anywhere;
+}
+#recordBook .rbBack {
+  display: none;
+}
+@media (max-width: 780px) {
+  #recordBook .rbTop {
+    padding: 12px 15px;
+  }
+  #recordBook .rbBody {
+    display: flex;
+    flex-direction: column;
+  }
+  #recordBook .rbFilters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #recordBook .rbFilters input {
+    grid-column: 1/3;
+    width: 100%;
+  }
+  #recordBook .rbFilters button {
+    position: absolute;
+    right: 62px;
+    top: 12px;
+  }
+  #recordBook .rbTop small {
+    display: none;
+  }
+  #recordBook .rbDetail,
+  #recordBook.rbReading .rbRail {
+    display: none;
+  }
+  #recordBook.rbReading .rbDetail,
+  #recordBook .rbBack {
+    display: block;
+  }
+  #recordBook .rbBack {
+    margin-bottom: 12px;
+  }
+  #recordBook .rbDetail {
+    padding: 16px;
+  }
+  #recordBook .rbLine,
+  #recordBook .rbAuthor {
+    gap: 6px;
+  }
+  #recordBook .rbNear {
+    display: block;
+  }
+  #recordBook .rbNear span {
+    display: block;
+  }
+}
