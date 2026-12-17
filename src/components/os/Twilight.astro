@@ -6,8 +6,16 @@ import { withBase } from '../../lib/base';
 	<canvas></canvas>
 	<img src={withBase('/images/happy-character.webp')} alt="" draggable="false" width="640" height="640" />
 </div>
+<div class="meteor-overlay" aria-hidden="true"><canvas></canvas></div>
 
 <style>
+	.meteor-overlay {
+		position: absolute;
+		inset: calc(var(--topbar) + 22px) 0 0 var(--sidebar);
+		z-index: 95;
+		pointer-events: none;
+	}
+
 	.os-sky {
 		pointer-events: none;
 		user-select: none;
@@ -64,6 +72,8 @@ import { withBase } from '../../lib/base';
 	const sky = document.querySelector<HTMLElement>('.os-sky')!;
 	const canvas = sky.querySelector('canvas')!;
 	const ctx = canvas.getContext('2d');
+	const meteorCanvas = document.querySelector<HTMLCanvasElement>('.meteor-overlay canvas')!;
+	const foreground = meteorCanvas.getContext('2d');
 	const app = document.getElementById('osApp')!;
 
 	// Fit the illustration in the initial margins without following canvas pan or zoom.
@@ -93,9 +103,9 @@ import { withBase } from '../../lib/base';
 	new MutationObserver(afterFit).observe(app, { attributeFilter: ['data-view'] });
 	new ResizeObserver(afterFit).observe(sky);
 
-	if (ctx) startSky(ctx);
+	if (ctx && foreground) startSky(ctx, foreground);
 
-	function startSky(pen: CanvasRenderingContext2D) {
+	function startSky(pen: CanvasRenderingContext2D, meteorPen: CanvasRenderingContext2D) {
 		const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 		const tau = Math.PI * 2;
 		const cross = new Path2D('M-.09 -1 Q.11 -.15 .81 -.04 Q.19 .1 .07 1 Q-.13 .15 -.79 .05 Q-.16 -.09 -.09 -1');
@@ -139,7 +149,7 @@ import { withBase } from '../../lib/base';
 			return q * q * (3 - 2 * q);
 		}
 
-		function meteor(time: number, [start, duration, x0, y0, x1, y1, scale, tilt]: number[]) {
+		function meteor(pen: CanvasRenderingContext2D, time: number, [start, duration, x0, y0, x1, y1, scale, tilt]: number[]) {
 			const p = (time - start) / duration;
 			if (p <= 0 || p >= 1) return;
 			const unit = Math.min(1.34, Math.max(.76, w / 736));
@@ -197,7 +207,8 @@ import { withBase } from '../../lib/base';
 				pen.restore();
 			});
 			pen.globalAlpha = 1;
-			for (const path of paths) meteor((sec + 1.51) % 23, path);
+			meteorPen.clearRect(0, 0, w, h);
+			for (const path of paths) meteor(meteorPen, (sec + 1.51) % 23, path);
 		}
 
 		function resize() {
@@ -206,6 +217,9 @@ import { withBase } from '../../lib/base';
 			const ratio = Math.min(2, devicePixelRatio || 1);
 			canvas.width = Math.round(w * ratio);
 			canvas.height = Math.round(h * ratio);
+			meteorCanvas.width = canvas.width;
+			meteorCanvas.height = canvas.height;
+			meteorPen.setTransform(ratio, 0, 0, ratio, 0, 0);
 			pen.setTransform(ratio, 0, 0, ratio, 0, 0);
 			draw(reduced.matches ? 0 : seconds);
 		}
